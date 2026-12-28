@@ -1,0 +1,5 @@
+# 占位域名，正式发布时替换为真实域名
+User-agent: *
+Allow: /
+
+Sitemap: https://wan464.github.io/creator-tools/sitemap.xml

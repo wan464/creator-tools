@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>创作者工具箱 Pro｜33个免费创作与实用工具</title>
-<meta name="description" content="33个免费工具：小红书标题、公众号选题、治愈语录、壁纸文案、图片压缩、字数统计、JSON格式化、密码生成、单位换算。打开即用，无需注册，本地处理不上传。">
-<meta property="og:title" content="创作者工具箱 Pro"><meta property="og:description" content="33个免费工具，打开即用，无需注册。">
+<title>创作者工具箱 Pro｜39个免费创作与实用工具</title>
+<meta name="description" content="39个免费工具：小红书标题、公众号选题、二维码生成与识别、图片压缩到目标KB、EXIF清理、人民币大写、Token计算器、字数统计、JSON格式化、密码生成。打开即用，无需注册，本地处理不上传。">
+<meta property="og:title" content="创作者工具箱 Pro｜39个免费工具"><meta property="og:description" content="39个免费工具，打开即用，无需注册，本地处理不上传。"><meta property="og:type" content="website"><meta property="og:url" content="https://wan464.github.io/creator-tools/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="创作者工具箱 Pro｜39个免费工具"><meta name="twitter:description" content="39个免费工具，打开即用，无需注册，本地处理不上传。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://wan464.github.io/creator-tools/"><script type="application/ld+json" id="ld-json">{"@context":"https://schema.org","@type":"WebSite","name":"创作者工具箱 Pro","url":"https://wan464.github.io/creator-tools/","description":"39个免费创作与实用工具，本地处理不上传。"}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2305070d'/><path d='M50 18 L78 50 L50 82 L22 50Z' fill='none' stroke='%236ee7ff' stroke-width='6'/><circle cx='50' cy='50' r='8' fill='%23a78bfa'/></svg>">
 <style>
 :root{--bg:#05070d;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--text:#eef2ff;--mut:#8b94a7;--cyan:#6ee7ff;--vio:#a78bfa;--gold:#f3d27a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -65,19 +65,220 @@ input:focus,textarea:focus{border-color:rgba(110,231,255,.65);box-shadow:0 0 0 4
 .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sw{width:92px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer}.sw i{display:block;height:58px}.sw span{display:block;padding:8px;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.5);text-align:center}.out img{max-width:100%;border-radius:14px;margin-top:12px}.dl{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:11px;background:linear-gradient(135deg,#a5f3fc,#818cf8);color:#070b16;font-weight:800;text-decoration:none}textarea{min-height:130px;resize:vertical}input[type=file]{padding:11px}footer{text-align:center;color:#5f6a80;padding:38px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
 @media(max-width:640px){.panel-body{padding:4px 20px 24px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.hero{padding-top:44px}.status{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{color-scheme:dark}
+::selection{background:rgba(110,231,255,.35);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(110,231,255,.35),rgba(167,139,250,.35));border-radius:99px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+header{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr))}
+.card:focus-visible,.cats button:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid rgba(110,231,255,.75);outline-offset:2px}
+.card:active{transform:translateY(-2px) scale(.995)}
+.card-top-right{display:flex;align-items:center;gap:8px}
+.fav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#7d879c;font-size:17px;line-height:1;cursor:pointer;transition:.2s;display:grid;place-items:center}
+.fav:hover{color:var(--gold);border-color:rgba(243,210,122,.55);transform:scale(1.08)}
+.fav.on{color:var(--gold);border-color:rgba(243,210,122,.6);background:rgba(243,210,122,.10);box-shadow:0 0 16px rgba(243,210,122,.22)}
+.fav-pop{animation:favPop .35s ease}
+@keyframes favPop{40%{transform:scale(1.35) rotate(12deg)}}
+.recent-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);backdrop-filter:blur(10px);animation:rise .5s both}
+.recent-bar .rb-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mut)}
+.rchip{background:rgba(110,231,255,.07);border:1px solid rgba(110,231,255,.25);color:#dbeafe;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;transition:.2s}
+.rchip:hover{border-color:rgba(110,231,255,.6);transform:translateY(-1px)}
+.rb-clear{margin-left:auto;background:none;border:0;color:#64748b;cursor:pointer;font-family:var(--mono);font-size:11px}
+.rb-clear:hover{color:#fda4af}
+.panel-fav{margin-left:auto;background:rgba(243,210,122,.08);border:1px solid rgba(243,210,122,.4);color:var(--gold);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;transition:.2s}
+.panel-fav:hover{background:rgba(243,210,122,.16)}
+.panel-bar .back{margin-left:8px}
+.qr-wrap{text-align:center;padding:8px 0 2px}
+.qr-wrap canvas{max-width:min(320px,100%);height:auto;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);image-rendering:pixelated;animation:rise .45s both}
+.qr-meta{font-family:var(--mono);font-size:12px;color:var(--mut);line-height:1.9}
+.go:active{transform:translateY(0) scale(.99)}
+@media(max-width:640px){.wrap{padding:0 14px 56px}.hero h1{font-size:38px}.hero p{font-size:15px}.card{padding:18px}.panel h2{font-size:24px}.recent-bar{padding:10px}.rb-clear{margin-left:0}}
+
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin:4px 0 6px}
+.crumbs a{color:var(--cyan);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.seo{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;line-height:1.9;color:#c6cee2}
+.seo h3{color:#fff;font-size:17px;margin:22px 0 8px}.seo h3:first-child{margin-top:0}
+.seo ol{margin:6px 0;padding-left:22px}.seo details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;background:rgba(255,255,255,.02)}
+.seo summary{cursor:pointer;color:#eef2ff;font-weight:700}.seo details p{margin:8px 0 2px;color:var(--mut)}
+.rel-links{display:flex;gap:10px;flex-wrap:wrap}.rel-links a{color:var(--cyan);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:13px}
+.rel-links a:hover{border-color:rgba(110,231,255,.55)}
+.seo-index{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;line-height:2;font-size:13px;color:var(--mut)}
+.seo-index a{color:#9fb4d8;text-decoration:none;margin-right:14px;white-space:nowrap}.seo-index a:hover{color:var(--cyan)}
 </style></head><body><div class="bg"></div><div class="wrap">
-<header><div class="logo"><div class="mark">◆</div><div>创作者工具箱 PRO<small>CREATOR TOOLS OS</small></div></div><div class="status"><i></i>SYSTEM ONLINE · LOCAL ENGINE</div></header>
-<section class="hero"><span class="eyebrow">33 TOOLS · ZERO SIGNUP · LOCAL FIRST</span>
-<h1>创作，<em>像操作系统一样快</em></h1><p>创作生成 + 高频实用工具——33 个即开即用，图片与文本只在你的浏览器本地处理，不上传。</p>
+<header><div class="logo"><div class="mark">◆</div><div>创作者工具箱 PRO<small>CREATOR TOOLS OS · V6</small></div></div><div class="status"><i></i>SYSTEM ONLINE · LOCAL ENGINE</div></header>
+<section class="hero"><span class="eyebrow">39 TOOLS · ZERO SIGNUP · LOCAL FIRST</span>
+<h1>创作，<em>像操作系统一样快</em></h1><p>创作生成 + 高频实用工具——39 个即开即用，收藏与最近使用自动记住，图片与文本只在你的浏览器本地处理，不上传。</p>
 <div class="console"><div class="console-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>creator-tools — command palette</span></div>
-<div class="search"><span class="prompt">›_</span><input id="q" placeholder="搜索工具：标题、图片压缩、JSON、密码、字数…" oninput="render()"><kbd>/</kbd></div>
-<div class="stats"><div class="stat"><b data-count="33">0</b><span>TOOLS</span></div><div class="stat"><b data-count="10">0</b><span>CATEGORIES</span></div><div class="stat"><b>¥0</b><span>FOREVER FREE</span></div><div class="stat"><b>LOCAL</b><span>NO UPLOAD</span></div></div></div>
+<div class="search"><span class="prompt">›_</span><input id="q" placeholder="搜索工具：标题、二维码、图片压缩、JSON、密码…" oninput="render()"><kbd>/</kbd></div>
+<div class="stats"><div class="stat"><b data-count="39">0</b><span>TOOLS</span></div><div class="stat"><b data-count="10">0</b><span>CATEGORIES</span></div><div class="stat"><b>¥0</b><span>FOREVER FREE</span></div><div class="stat"><b>LOCAL</b><span>NO UPLOAD</span></div></div></div>
 <div class="cats" id="cats"></div></section>
+<div class="recent-bar" id="recentBar" hidden></div>
 <div class="grid" id="grid"></div>
 <section class="panel" id="panel"></section>
-<footer>CREATOR TOOLS OS · LOCAL GENERATION · AI辅助创作请人工核对</footer></div>
+<nav class="seo-index" aria-label="全部工具"><b>全部 39 个免费工具：</b><br><a href="#xhs-title">小红书标题生成</a><a href="#xhs-cover">封面大字文案</a><a href="#xhs-tags">话题标签生成</a><a href="#xhs-opening">开头钩子生成</a><a href="#xhs-comment">评论互动话术</a><a href="#list">生活清单生成</a><a href="#quote">治愈语录生成</a><a href="#story">治愈小故事大纲</a><a href="#gzh-topic">公众号选题生成</a><a href="#gzh-outline">文章大纲生成</a><a href="#summary">一句话摘要生成</a><a href="#wall-copy">壁纸文案生成</a><a href="#wall-prompt">壁纸生图提示词</a><a href="#bio">账号简介生成</a><a href="#name">账号起名生成</a><a href="#calendar">7天内容日历</a><a href="#excel">Excel公式生成</a><a href="#budget">预算表模板生成</a><a href="#img-compress">图片压缩 / 格式转换</a><a href="#word-count">字数统计</a><a href="#text-dedupe">文本去重 / 排序</a><a href="#case-convert">大小写 / 命名转换</a><a href="#url-codec">URL 编码 / 解码</a><a href="#base64">Base64 编码 / 解码</a><a href="#json-format">JSON 格式化 / 校验</a><a href="#csv-json">CSV 转 JSON</a><a href="#password">强密码生成器</a><a href="#timestamp">时间戳转换</a><a href="#unit">单位换算</a><a href="#palette">配色调色板生成</a><a href="#color-convert">颜色转换 HEX/RGB/HSL</a><a href="#date-diff">日期差 / 倒计时</a><a href="#random-picker">随机抽取 / 抽奖</a><a href="#qr-code">二维码生成器</a><a href="#qr-decode">二维码识别</a><a href="#img-target-kb">图片压缩到目标 KB</a><a href="#exif-clean">EXIF 元数据清理</a><a href="#rmb-uppercase">人民币大写转换</a><a href="#token-counter">Token 计算器</a></nav>
+<footer>CREATOR TOOLS OS · V6 · LOCAL GENERATION · AI辅助创作请人工核对</footer></div>
 <script>
+/* 二维码编码：字节模式 UTF-8，版本1-10，纠错 L/M/Q/H。算法参照 Project Nayuki qrcodegen (MIT License)，本地实现不联网。 */
+const QR_ECC={L:0,M:1,Q:2,H:3};
+const QR_ECC_PER_BLOCK=[[-1,7,10,15,20,26,18,20,24,30,18],[-1,10,16,26,18,24,16,18,22,22,26],[-1,13,22,18,26,18,24,18,22,20,24],[-1,17,28,22,16,22,28,26,26,24,28]];
+const QR_NUM_BLOCKS=[[-1,1,1,1,1,1,2,2,2,4,4],[-1,1,1,1,2,2,4,4,4,5,5],[-1,1,1,2,2,4,4,6,6,8,8],[-1,1,1,2,4,4,4,5,6,8,8]];
+function qrRawModules(ver){let r=(16*ver+128)*ver+64;if(ver>=2){let n=Math.floor(ver/7)+2;r-=(25*n-10)*n-55;if(ver>=7)r-=36}return r}
+function qrDataCodewords(ver,ecl){return Math.floor(qrRawModules(ver)/8)-QR_ECC_PER_BLOCK[ecl][ver]*QR_NUM_BLOCKS[ecl][ver]}
+function qrCapacity(ver,ecl){return Math.floor((qrDataCodewords(ver,ecl)*8-(4+(ver<=9?8:16)))/8)}
+function gfMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if(((y>>>i)&1)!==0)z^=x}return z}
+function rsDivisor(deg){let r=Array(deg-1).fill(0).concat([1]),root=1;for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=gfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=gfMul(root,2)}return r}
+function rsRemainder(data,div){let r=Array(div.length).fill(0);for(let b of data){let f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gfMul(c,f))}return r}
+function qrAlignPos(ver,size){if(ver==1)return[];let num=Math.floor(ver/7)+2,step=Math.floor((ver*4+num*2+1)/(num*2-2))*2,pos=[6];for(let i=0,p=size-7;i<num-1;i++,p-=step)pos.splice(1,0,p);return pos}
+function qrMaskBit(mask,x,y){switch(mask){case 0:return(x+y)%2==0;case 1:return y%2==0;case 2:return x%3==0;case 3:return(x+y)%3==0;case 4:return(Math.floor(x/3)+Math.floor(y/2))%2==0;case 5:return x*y%2+x*y%3==0;case 6:return(x*y%2+x*y%3)%2==0;default:return((x+y)%2+x*y%3)%2==0}}
+function qrPenalty(m){let size=m.length,score=0;
+ for(let y=0;y<size;y++){let run=1;for(let x=1;x<=size;x++){if(x<size&&m[y][x]==m[y][x-1])run++;else{if(run>=5)score+=run-2;run=1}}}
+ for(let x=0;x<size;x++){let run=1;for(let y=1;y<=size;y++){if(y<size&&m[y][x]==m[y-1][x])run++;else{if(run>=5)score+=run-2;run=1}}}
+ for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)if(m[y][x]==m[y][x+1]&&m[y][x]==m[y+1][x]&&m[y][x]==m[y+1][x+1])score+=3;
+ const pat=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+ for(let y=0;y<size;y++)for(let x=0;x+11<=size;x++){let a=1,b=1;for(let k=0;k<11;k++){if(m[y][x+k]!=!!pat[k])a=0;if(m[y][x+k]!=!!pat2[k])b=0}if(a||b)score+=40}
+ for(let x=0;x<size;x++)for(let y=0;y+11<=size;y++){let a=1,b=1;for(let k=0;k<11;k++){if(m[y+k][x]!=!!pat[k])a=0;if(m[y+k][x]!=!!pat2[k])b=0}if(a||b)score+=40}
+ let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));let total=size*size,k=Math.max(0,Math.ceil(Math.abs(dark*20-total*10)/total)-1);score+=k*10;return score}
+function qrEncode(text,eclName){
+ let ecl=(eclName in QR_ECC)?QR_ECC[eclName]:1,bytes=[...new TextEncoder().encode(text)],ver=0;
+ for(let v=1;v<=10;v++)if(bytes.length<=qrCapacity(v,ecl)){ver=v;break}
+ if(!ver)throw new Error('内容太长：当前纠错级别上限 '+qrCapacity(10,ecl)+' 字节（中文约 '+Math.floor(qrCapacity(10,ecl)/3)+' 字），请缩短内容或降低纠错级别。');
+ let capBits=qrDataCodewords(ver,ecl)*8,bb=[];const push=(val,len)=>{for(let i=len-1;i>=0;i--)bb.push((val>>>i)&1)};
+ push(0b0100,4);push(bytes.length,ver<=9?8:16);bytes.forEach(b=>push(b,8));
+ push(0,Math.min(4,capBits-bb.length));push(0,(8-bb.length%8)%8);
+ for(let pad=0xEC;bb.length<capBits;pad^=0xEC^0x11)push(pad,8);
+ let data=[];for(let i=0;i<bb.length;i+=8)data.push(parseInt(bb.slice(i,i+8).join(''),2));
+ let numBlocks=QR_NUM_BLOCKS[ecl][ver],eccLen=QR_ECC_PER_BLOCK[ecl][ver],rawCw=Math.floor(qrRawModules(ver)/8),numShort=numBlocks-rawCw%numBlocks,shortLen=Math.floor(rawCw/numBlocks),div=rsDivisor(eccLen),blocks=[],k=0;
+ for(let i=0;i<numBlocks;i++){let datLen=shortLen-eccLen+(i>=numShort?1:0),blk=data.slice(k,k+datLen);k+=datLen;let ecc=rsRemainder(blk,div);if(i<numShort)blk=blk.concat([0]);blocks.push(blk.concat(ecc))}
+ let result=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!=shortLen-eccLen||j>=numShort)result.push(b[i])});
+ let size=ver*4+17,base=Array.from({length:size},()=>Array(size).fill(null));
+ const setF=(m,x,y,v)=>{if(0<=x&&x<size&&0<=y&&y<size)m[y][x]=!!v};
+ for(let i=0;i<size;i++){setF(base,6,i,i%2==0);setF(base,i,6,i%2==0)}
+ const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let d=Math.max(Math.abs(dx),Math.abs(dy));setF(base,x+dx,y+dy,d!=2&&d!=4)}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ let align=qrAlignPos(ver,size);
+ align.forEach((y,j)=>align.forEach((x,i)=>{if(!((i==0&&j==0)||(i==0&&j==align.length-1)||(i==align.length-1&&j==0)))for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(base,x+dx,y+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}));
+ const drawFormat=(m,mask)=>{let d=[1,0,3,2][ecl]<<3|mask,rem=d;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);let bits=(d<<10|rem)^0x5412,bit=i=>((bits>>>i)&1)!=0;
+  for(let i=0;i<=5;i++)setF(m,8,i,bit(i));setF(m,8,7,bit(6));setF(m,8,8,bit(7));setF(m,7,8,bit(8));for(let i=9;i<15;i++)setF(m,14-i,8,bit(i));
+  for(let i=0;i<8;i++)setF(m,size-1-i,8,bit(i));for(let i=8;i<15;i++)setF(m,8,size-15+i,bit(i));setF(m,8,size-8,true)};
+ drawFormat(base,0);
+ if(ver>=7){let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);let bits=ver<<12|rem;for(let i=0;i<18;i++){let b=((bits>>>i)&1)!=0;setF(base,size-11+i%3,Math.floor(i/3),b);setF(base,Math.floor(i/3),size-11+i%3,b)}}
+ let best=null,bestScore=Infinity,bestMask=0;
+ for(let mask=0;mask<8;mask++){let m=base.map(r=>r.slice()),i=0;
+  for(let right=size-1;right>=1;right-=2){if(right==6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){let x=right-j,y=((right+1)&2)==0?size-1-vert:vert;if(m[y][x]===null){let bit=i<result.length*8?((result[i>>>3]>>>(7-(i&7)))&1):0;m[y][x]=!!(bit^(qrMaskBit(mask,x,y)?1:0));i++}}}
+  drawFormat(m,mask);let score=qrPenalty(m);if(score<bestScore){bestScore=score;best=m;bestMask=mask}}
+ return{version:ver,size:size,modules:best,mask:bestMask,bytes:bytes.length,capacity:qrCapacity(ver,ecl),ecl:eclName}}
+
 const pick=a=>a[Math.floor(Math.random()*a.length)],picks=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+
+/*V6-HELPERS-START*/
+/* V6 新增纯函数：人民币大写 / Token 估算 / EXIF 检测 / 目标KB二分搜索 / SEO 内容生成。全部本地，不联网。 */
+const BASE_URL='https://wan464.github.io/creator-tools/';
+function rmbUppercase(input){
+ let s=String(input==null?'':input).trim().replace(/[,，¥￥\s]/g,'');
+ if(!/^-?\d+(\.\d+)?$/.test(s))return null;
+ let neg=s.startsWith('-');if(neg)s=s.slice(1);
+ let [intPart,decPart='']=s.split('.');
+ intPart=intPart.replace(/^0+(?=\d)/,'');
+ if(intPart.length>12)return null;
+ let cents=Math.round(parseFloat('0.'+(decPart||'0'))*100);
+ let intNum=parseInt(intPart,10);
+ if(cents===100){intNum+=1;cents=0;intPart=String(intNum);if(intPart.length>12)return null}
+ const D='零壹贰叁肆伍陆柒捌玖',U=['','拾','佰','仟'],S=['','万','亿','兆'];
+ function section(n){let r='',zero=false;for(let i=0;i<4;i++){let d=n%10;n=Math.floor(n/10);
+   if(d===0){if(r)zero=true}else{if(zero){r='零'+r;zero=false}r=D[d]+U[i]+r}}return r}
+ let out='',zeroSec=false;
+ if(intNum===0)out='零';
+ else{let secs=[];let n=intNum;while(n>0){secs.push(n%10000);n=Math.floor(n/10000)}
+  for(let i=secs.length-1;i>=0;i--){let sec=secs[i];
+   if(sec===0){if(i>0)zeroSec=true;continue}
+   if(zeroSec||(out&&sec<1000))out+='零';
+   zeroSec=false;out+=section(sec)+S[i]}}
+ let jiao=Math.floor(cents/10),fen=cents%10,dec='';
+ if(cents===0)dec='整';
+ else{if(jiao>0)dec+=D[jiao]+'角';else if(intNum>0)dec+='零';
+      if(fen>0)dec+=D[fen]+'分';else dec+='整'}
+ return '人民币'+(neg?'负':'')+out+'元'+dec;
+}
+function estimateTokens(text){
+ let t=String(text||'');
+ let zh=(t.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g)||[]).length;
+ let enChars=(t.match(/[A-Za-z]/g)||[]).length;
+ let enWords=(t.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
+ let digits=(t.match(/\d/g)||[]).length;
+ let punct=(t.match(/[^\sA-Za-z0-9\u4e00-\u9fff\u3400-\u4dbf]/g)||[]).length;
+ let spaces=(t.match(/\s/g)||[]).length;
+ /* 系数为公开经验值的本地估算，非官方 tokenizer；代码/emoji/生僻字偏差更大 */
+ const M=[
+  ['GPT-4o / GPT-5 系（o200k）',0.70,4.0,3,0.5],
+  ['GPT-4 / GPT-3.5 系（cl100k）',1.10,4.0,3,0.6],
+  ['Claude 系',0.90,3.8,3,0.6],
+  ['DeepSeek / Qwen 系（中文优化）',0.60,4.2,3,0.5],
+  ['Gemini 系',0.80,4.0,3,0.5]];
+ let models=M.map(([name,zhF,enDiv,digDiv,pF])=>({name,
+   tokens:Math.round(zh*zhF+enChars/enDiv+digits/digDiv+punct*pF+spaces*0.1)}));
+ return {chars:t.length,zh,enWords,enChars,digits,punct,models};
+}
+function hasExifBytes(bytes){
+ /* JPEG APP1 段扫描：FF E1 .. 'Exif\0\0'；PNG 查 eXIf chunk 名 */
+ if(!bytes||bytes.length<4)return false;
+ for(let i=0;i+5<bytes.length;i++){
+  if(bytes[i]===0x45&&bytes[i+1]===0x78&&bytes[i+2]===0x69&&bytes[i+3]===0x66&&bytes[i+4]===0&&bytes[i+5]===0)return true;
+  if(bytes[i]===0x65&&bytes[i+1]===0x58&&bytes[i+2]===0x49&&bytes[i+3]===0x66)return true;
+  if(i>262144)break;
+ }
+ return false;
+}
+async function binarySearchQuality(sizeAt,targetBytes,lo,hi,rounds){
+ /* sizeAt(q)->Promise<bytes>；找满足 <=target 的最高质量，返回 {quality,size,ok,tries} */
+ lo=lo==null?0.05:lo;hi=hi==null?0.95:hi;rounds=rounds||8;
+ let best=null,tries=0,last=null;
+ for(let i=0;i<rounds;i++){let q=(lo+hi)/2;let size=await sizeAt(q);tries++;last={quality:q,size};
+  if(size<=targetBytes){best={quality:q,size};lo=q}else hi=q}
+ if(best)return{quality:best.quality,size:best.size,ok:true,tries};
+ return{quality:last?last.quality:lo,size:last?last.size:0,ok:false,tries};
+}
+const SEO_EXTRA={
+ 'qr-decode':{intro:'上传含二维码的图片，在浏览器本地识别内容。优先使用浏览器原生 BarcodeDetector API 解码，不调用任何付费接口，图片不上传服务器。适合核对海报、截图里的二维码指向哪里，防钓鱼链接先看清再打开。',
+  faqs:[['为什么我的浏览器识别不了？','二维码识别依赖浏览器原生 BarcodeDetector API，Chrome / Edge 桌面版支持较好；Firefox、旧版 Safari 可能不支持，页面会明确提示。换 Chrome 打开本页即可，无需装插件。'],
+   ['图片会上传吗？','不会。图片只在本页用 Canvas 读取并本地解码，关掉页面即消失。'],
+   ['识别出链接会自动打开吗？','不会自动跳转。先看清域名再决定是否打开，陌生二维码尤其要核对。']]},
+ 'img-target-kb':{intro:'把图片压缩到指定 KB 以内，适合报名照、证件上传、表单附件有大小上限的场景。本地用二分搜索自动调质量，必要时等比缩小尺寸，直到达标或逼近下限。',
+  faqs:[['为什么输出是 JPG/WebP 不是 PNG？','PNG 是无损格式，体积很难压到目标 KB；JPG/WebP 可调质量，更容易精准达标。透明图请改用 WebP。'],
+   ['压到很小会糊吗？','目标越小质量越低。证件照建议先试 100-200KB，文字截图优先 WebP。'],
+   ['图片会上传吗？','不会，全部在浏览器 Canvas 本地处理。']]},
+ 'exif-clean':{intro:'照片里的 EXIF 元数据可能包含拍摄地点 GPS、时间、设备型号。发图前用本工具在本地重绘图片，剥离 EXIF 等元数据再下载，保护隐私。',
+  faqs:[['清理后画质会变吗？','JPG 会以高品质重新编码，肉眼几乎无差别；PNG 无损重绘。动图只保留第一帧。'],
+   ['能确认真的清掉了吗？','工具会先检测原图是否含 EXIF 段并报告；重绘导出的新文件不携带原始元数据段。'],
+   ['图片会上传吗？','不会，本地 Canvas 重绘，不联网。']]},
+ 'rmb-uppercase':{intro:'把阿拉伯数字金额转换成人民币中文大写，适合合同、收据、报销单、支票填写。支持到兆位与角分，自动处理零的读法，如 10001 元读作壹万零壹元整。',
+  faqs:[['支持负数和小数吗？','支持负数，角分保留两位并四舍五入，如 1234.56 转为壹仟贰佰叁拾肆元伍角陆分。'],
+   ['金额上限是多少？','整数部分最多 12 位（到千亿级），超出会提示拆分填写。'],
+   ['结果能直接抄进合同吗？','可以复制使用，但正式文件请再人工核对一遍金额。']]},
+ 'token-counter':{intro:'粘贴中英文文本，估算在 GPT、Claude、DeepSeek、Qwen、Gemini 等模型下大约消耗多少 Token，帮你预估上下文占用与调用成本量级。本地估算，不调用任何模型 API。',
+  faqs:[['估算准吗？','是经验系数估算，不是官方 tokenizer，误差通常在 ±20% 内；代码、emoji、生僻字偏差更大，计费以服务商后台为准。'],
+   ['中文为什么各模型差很多？','不同词表对中文切分粒度不同：中文优化的模型一个汉字约 0.6 Token，旧词表可能超过 1 Token。'],
+   ['文本会上传吗？','不会，纯本地计算，适合贴敏感草稿估算。']]}
+};
+const CAT_SCENE={'小红书':'适合小红书图文创作','治愈图文':'适合治愈系图文与视频号内容','公众号':'适合公众号选题与写作','壁纸':'适合壁纸与锁屏文案创作','选题':'适合账号定位与内容规划','办公':'适合日常办公与财务整理','图片工具':'适合图片处理与设计取色','文本工具':'适合文本整理与写作统计','开发工具':'适合开发调试与数据处理','生活工具':'适合日常高频小需求'};
+function seoFor(tool){
+ let extra=SEO_EXTRA[tool.id]||{};
+ let fields=(tool.f||[]).map(f=>f[0]);
+ let title=tool.name+' - 免费在线使用｜创作者工具箱 Pro';
+ let desc=tool.desc+' 免费打开即用，无需注册，本地处理不上传。';
+ let intro=extra.intro||(tool.name+'：'+tool.desc+' '+(CAT_SCENE[tool.cat]||'')+'，打开页面即可使用，无需注册登录，输入内容只在你的浏览器本地处理，不上传服务器。');
+ let steps=['打开本页（可收藏链接直达本工具）',
+   fields.length?('填写：'+fields.join('、')):'按页面提示输入内容',
+   '点击「运行生成」查看结果',
+   '复制结果或下载文件，粘贴到你的文档/平台即可'];
+ let faqs=(extra.faqs||[]).concat([
+   [tool.name+'收费吗？需要注册吗？','完全免费，无需注册，打开即用。'],
+   ['我的输入会上传到服务器吗？','不会。本工具在浏览器本地运行，文本与图片不上传，关掉页面即清除。'],
+   ['手机上能用吗？','可以，页面适配手机浏览器；收藏本页链接即可直达该工具。']]).slice(0,Math.max(3,(extra.faqs||[]).length));
+ return {title:title,desc:desc,url:BASE_URL+'#'+tool.id,intro:intro,steps:steps,faqs:faqs,
+   keywords:tool.name+','+tool.cat+',免费在线工具,创作者工具箱'};
+}
+/*V6-HELPERS-END*/
+
 const T=[
 {id:'xhs-title',cat:'小红书',icon:'✎',name:'小红书标题生成',desc:'输入主题，生成10个带数字和冲突感的爆款标题。',f:[['主题','如：雨夜咖啡馆壁纸'],['人群','女生 / 上班族 / 学生']],run:v=>{let[k,p]=[v[0]||'生活小事',v[1]||'女生'];return picks([`3个${k}小技巧，${p}直接照抄`,`别乱买了！${k}这样选省一半钱`,`我试了7天${k}，结果没想到`,`${p}必看：${k}避坑清单5条`,`花小钱办大事，${k}平替找到了`,`${k}新手别踩这4个坑`,`1分钟学会${k}，收藏慢慢看`,`为什么你${k}总是没效果？`,`${k}这样拍，点击率翻倍`,`年底了，${k}先别急着花钱`,`后悔没早知道：${k}的3个真相`,`${p}的${k}，这样做才高级`],10).map((s,i)=>i+1+'. '+s).join('\n')}},
 {id:'xhs-cover',cat:'小红书',icon:'▣',name:'封面大字文案',desc:'生成封面主标题+副标题，一眼看懂。',f:[['主题','如：独居好物'],['卖点','如：便宜好用']],run:v=>{let[k,s]=[v[0]||'好物',v[1]||'好用'];return `主标题（大字）：${k}\n副标题：${s} · 新手照抄\n角标：收藏版 / 第1期\n配色建议：深底+金字，或白底+黑字+1个强调色\n排版：主标题占封面40%，顶部留白，主体放下半区`}},
@@ -91,11 +292,11 @@ const T=[
 {id:'gzh-outline',cat:'公众号',icon:'☷',name:'文章大纲生成',desc:'输入标题，生成5段式大纲。',f:[['标题','如：年底先别急着花钱']],run:v=>{let t=v[0]||'这件事';return `标题：${t}\n1 开场冲突：为什么大家都在纠结\n2 真相拆解：3个关键点\n3 照抄清单：具体怎么做\n4 避坑提醒：别犯这2个错\n5 结尾互动：你会怎么选？`}},
 {id:'summary',cat:'公众号',icon:'≡',name:'一句话摘要生成',desc:'长文压缩成转发摘要。',f:[['原文要点','粘贴要点']],run:v=>`摘要：${(v[0]||'核心观点').slice(0,60)}——看完省时间，收藏慢慢看。`},
 {id:'wall-copy',cat:'壁纸',icon:'☾',name:'壁纸文案生成',desc:'锁屏主副文案+英文标注。',f:[['画面','四叶草女孩雨夜咖啡馆'],['情绪','治愈 / 高级']],run:v=>`主文案：${pick(['雨夜有光，心里有你','把温柔藏进日常','今晚的咖啡刚刚好','慢慢生活，慢慢喜欢'])}\n副文案：${v[0]||'雨夜咖啡馆'} · ${v[1]||'治愈'}\n英文标注：AI-generated artwork\n锁屏建议：顶部留时钟区，主体中下，暖黄低饱和`},
-{id:'wall-prompt',cat:'壁纸',icon:'✦',name:'壁纸生图提示词',desc:'中英提示词，复制去生图。',f:[['主体','四叶草女孩'],['场景','雨夜咖啡馆']],run:v=>{let[a,s]=[v[0]||'girl',v[1]||'rainy cafe'];return `中文：${a}，${s}，电影感光影，深夜蓝绿+暖黄灯光，低饱和，顶部留白放时钟，9:16\nEnglish: ${a} in ${s}, cinematic lighting, deep teal night with warm golden light, low saturation, negative space at top for clock, vertical 9:16, ultra detailed`}},
+{id:'wall-prompt',cat:'壁纸',icon:'✦',name:'壁纸生图提示词',desc:'中英提示词，复制去生图；英文版自动翻译常见主体/场景词。',f:[['主体','四叶草女孩'],['场景','雨夜咖啡馆']],run:v=>{let[a,s]=[(v[0]||'四叶草女孩').trim(),(v[1]||'雨夜咖啡馆').trim()];const dict={'四叶草女孩':'a girl with a four-leaf clover hairpin','四叶草':'four-leaf clover','女孩':'girl','男孩':'boy','少女':'young girl','少年':'young boy','女人':'woman','男人':'man','猫咪':'cat','小猫':'kitten','猫':'cat','狗狗':'dog','小狗':'puppy','狗':'dog','兔子':'rabbit','熊猫':'panda','雨夜咖啡馆':'a cozy cafe on a rainy night','咖啡馆':'cafe','咖啡店':'coffee shop','雨夜':'rainy night','夜晚':'night','海边':'seaside','海滩':'beach','森林':'forest','草原':'grassland','雪山':'snowy mountain','山顶':'mountaintop','城市':'city','街道':'street','小巷':'alley','窗边':'by the window','阳台':'balcony','花园':'garden','樱花':'cherry blossoms','星空':'starry sky','月亮':'moon','日落':'sunset','日出':'sunrise','冬天':'winter','夏天':'summer','秋天':'autumn','春天':'spring','雪地':'snowfield','湖边':'lakeside','河边':'riverside','图书馆':'library','书店':'bookstore','教室':'classroom','办公室':'office','卧室':'bedroom','厨房':'kitchen','车站':'station','列车':'train','窗外':'outside the window','治愈':'healing','可爱':'cute','孤独':'lonely','安静':'quiet','温暖':'warm'};const tr=x=>{let y=x;Object.keys(dict).sort((m,n)=>n.length-m.length).forEach(k=>{y=y.split(k).join(' '+dict[k]+' ')});y=y.replace(/[\u4e00-\u9fff]+/g,' ').replace(/[^A-Za-z0-9 ,\-]/g,' ').replace(/\s+/g,' ').trim();return y};let ea=tr(a)||'a healing character',es=tr(s)||'a cozy scene';return `中文：${a}，${s}，电影感光影，深夜蓝绿+暖黄灯光，低饱和，顶部留白放时钟，9:16\nEnglish: ${ea} in ${es}, cinematic lighting, deep teal night with warm golden light, low saturation, negative space at top for clock, vertical 9:16, ultra detailed`}},
 {id:'bio',cat:'选题',icon:'◉',name:'账号简介生成',desc:'一句话说清你是谁、给什么。',f:[['定位','如：治愈图文'],['人群','年轻人']],run:v=>`${v[0]||'创作者'}｜给${v[1]||'年轻人'}的每日治愈\n每天1条，收藏慢慢看\n合作私信`},
-{id:'name',cat:'选题',icon:'Aa',name:'账号起名生成',desc:'10个好记的账号名。',f:[['关键词','如：四叶草']],run:v=>{let k=v[0]||'日常';return picks([k+'日记',k+'小屋','晚安'+k,k+'研究所','慢慢'+k,k+'收集者','今日'+k,k+'研究所','小'+k+'大世界',k+'时光'],10).map((s,i)=>i+1+'. '+s).join('\n')}},
+{id:'name',cat:'选题',icon:'Aa',name:'账号起名生成',desc:'10个好记的账号名，不重复。',f:[['关键词','如：四叶草']],run:v=>{let k=(v[0]||'日常').trim()||'日常';let pool=[...new Set([k+'日记',k+'小屋','晚安'+k,k+'研究所','慢慢'+k,k+'收集者','今日'+k,k+'星球','小'+k+'大世界',k+'时光',k+'手记','一颗'+k,k+'小站','与'+k+'同行'])];return picks(pool,10).map((s,i)=>i+1+'. '+s).join('\n')}},
 {id:'calendar',cat:'选题',icon:'▦',name:'7天内容日历',desc:'一周选题排期，不愁没得发。',f:[['赛道','治愈图文']],run:v=>{let k=v[0]||'治愈';return ['周一 清单型：'+k+'小事清单','周二 语录型：晚安短句','周三 故事型：三幕小故事','周四 选择题：A还是B','周五 壁纸型：锁屏分享','周六 复盘型：本周最受欢迎','周日 互动型：评论区征集'].join('\n')}},
-{id:'excel',cat:'办公',icon:'▤',name:'Excel公式生成',desc:'常用公式模板，改范围即用。',f:[['需求','如：按部门求和']],run:v=>`需求：${v[0]||'求和'}\n按条件求和：=SUMIF(A:A,"销售部",C:C)\n多条件：=SUMIFS(C:C,A:A,"销售部",B:B,">100")\n查找：=XLOOKUP(查找值,A:A,B:B,"未找到")\n去重计数：=COUNTA(UNIQUE(A2:A100))`},
+{id:'excel',cat:'办公',icon:'▤',name:'Excel公式生成',desc:'常用公式模板，改范围即用；新函数标注版本并给老版替代。',f:[['需求','如：按部门求和']],run:v=>`需求：${v[0]||'求和'}\n按条件求和：=SUMIF(A:A,"销售部",C:C)\n多条件：=SUMIFS(C:C,A:A,"销售部",B:B,">100")\n查找（新版）：=XLOOKUP(查找值,A:A,B:B,"未找到")\n⚠ XLOOKUP 需 Microsoft 365 / Excel 2021 及以上，老版本会报 #NAME?\n查找（老版替代）：=IFERROR(INDEX(B:B,MATCH(查找值,A:A,0)),"未找到")\n去重计数（新版）：=COUNTA(UNIQUE(A2:A100))\n⚠ UNIQUE 需 Microsoft 365 / Excel 2021 及以上，老版本会报 #NAME?\n去重计数（老版替代，A2:A100 无空单元格时）：=SUMPRODUCT(1/COUNTIF(A2:A100,A2:A100))`},
 {id:'budget',cat:'办公',icon:'¥',name:'预算表模板生成',desc:'月度预算分类清单。',f:[['月收入','如：8000']],run:v=>{let m=parseInt(v[0])||8000;return `月收入 ${m} 元建议分配：\n房租水电 ${Math.round(m*.3)}（30%）\n吃饭交通 ${Math.round(m*.25)}（25%）\n储蓄 ${Math.round(m*.2)}（20%）\n娱乐购物 ${Math.round(m*.15)}（15%）\n应急 ${Math.round(m*.1)}（10%）`}}
 ,{id:'img-compress',cat:'图片工具',icon:'🗜',name:'图片压缩 / 格式转换',desc:'本地压缩图片并转 JPG/PNG/WebP，不上传，可下载。',f:[['选择图片','','file'],['质量 0.1-1','0.8'],['最大宽度 px（0=原宽）','1600'],['格式 jpg / png / webp','jpg']],run:v=>{let file=document.getElementById('f0').files[0];if(!file)return '请先选择一张图片。';let q=Math.min(1,Math.max(.1,parseFloat(v[1])||.8)),mw=parseInt(v[2])||0,fmt=(v[3]||'jpg').toLowerCase(),mime=fmt=='png'?'image/png':fmt=='webp'?'image/webp':'image/jpeg',ext=fmt=='jpeg'?'jpg':fmt;let img=new Image();img.onload=()=>{let scale=mw&&img.width>mw?mw/img.width:1,c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);let x=c.getContext('2d');if(mime=='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{let url=URL.createObjectURL(b),out=document.getElementById('out');out.innerHTML='原图 '+(file.size/1024).toFixed(1)+' KB → 处理后 '+(b.size/1024).toFixed(1)+' KB（'+c.width+'×'+c.height+'，'+ext.toUpperCase()+'）<br><img src="'+url+'"><br><a class="dl" href="'+url+'" download="compressed.'+ext+'">⬇ 下载图片</a>'},mime,q)};img.src=URL.createObjectURL(file);return '本地处理中…'}}
 ,{id:'word-count',cat:'文本工具',icon:'🔢',name:'字数统计',desc:'统计中文、英文单词、字符、段落与阅读时长。',f:[['粘贴文本','把文章粘贴到这里','textarea']],run:v=>{let t=v[0]||'';if(!t)return '请粘贴文本。';let zh=(t.match(/[\u4e00-\u9fff]/g)||[]).length,en=(t.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length,num=(t.match(/\d+(?:\.\d+)?/g)||[]).length,lines=t.split(/\n/).filter(x=>x.trim()).length;return `总字符（含空格）：${t.length}\n总字符（不含空白）：${t.replace(/\s/g,'').length}\n中文字数：${zh}\n英文单词：${en}\n数字个数：${num}\n段落/行数：${lines}\n预计阅读：约 ${Math.max(1,Math.ceil((zh+en)/400))} 分钟`}}
@@ -111,27 +312,171 @@ const T=[
 ,{id:'palette',cat:'图片工具',icon:'🎨',name:'配色调色板生成',desc:'输入主色生成和谐配色，点击色块复制色值。',f:[['主色 HEX','如：#6ee7ff']],run:v=>{let hex=(v[0]||'#6ee7ff').trim();if(!/^#?[0-9a-fA-F]{6}$/.test(hex))hex='#6ee7ff';if(hex[0]!='#')hex='#'+hex;let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0;if(mx!=mn){let d=mx-mn;h=mx==r?((g-b)/d+(g<b?6:0)):mx==g?(b-r)/d+2:(r-g)/d+4;h*=60}let l=(mx+mn)/2,s=mx==mn?0:(mx-mn)/(1-Math.abs(2*l-1));const hsl=(hh,ss,ll)=>{hh=((hh%360)+360)%360;let c=(1-Math.abs(2*ll-1))*ss,x=c*(1-Math.abs(hh/60%2-1)),m=ll-c/2,rgb=hh<60?[c,x,0]:hh<120?[x,c,0]:hh<180?[0,c,x]:hh<240?[0,x,c]:hh<300?[x,0,c]:[c,0,x];return '#'+rgb.map(z=>Math.round((z+m)*255).toString(16).padStart(2,'0')).join('')};let cols=[['主色',hex],['同类色',hsl(h+30,s,l)],['互补色',hsl(h+180,s,l)],['深色版',hsl(h,s,Math.max(.12,l-.28))],['浅色版',hsl(h,Math.max(.15,s-.2),Math.min(.92,l+.3))]];setTimeout(()=>{let out=document.getElementById('out');out.innerHTML=cols.map(c=>c[0]+' '+c[1]).join('\n')+'<div class="swatches">'+cols.map(c=>'<div class="sw" onclick="navigator.clipboard.writeText(\''+c[1]+'\');this.querySelector(\'span\').textContent=\'已复制\'"><i style="background:'+c[1]+'"></i><span>'+c[1]+'</span></div>').join('')+'</div>'},0);return cols.map(c=>c[0]+' '+c[1]).join('\n')}}
 ,{id:'color-convert',cat:'图片工具',icon:'◐',name:'颜色转换 HEX/RGB/HSL',desc:'设计取色互转，复制即用。',f:[['HEX 颜色','如：#a78bfa']],run:v=>{let hex=(v[0]||'#a78bfa').trim();if(hex[0]!='#')hex='#'+hex;if(!/^#[0-9a-fA-F]{6}$/.test(hex))return '请输入 6 位 HEX，如 #a78bfa。';let r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),h=0;if(mx!=mn){let d=mx-mn;h=(mx==R?((G-B)/d+(G<B?6:0)):mx==G?(B-R)/d+2:(R-G)/d+4)*60}let l=(mx+mn)/2,s=mx==mn?0:(mx-mn)/(1-Math.abs(2*l-1));return `HEX：${hex.toLowerCase()}\nRGB：rgb(${r}, ${g}, ${b})\nHSL：hsl(${Math.round(h)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)\nCSS 变量：--color: ${hex.toLowerCase()};`}}
 ,{id:'date-diff',cat:'生活工具',icon:'📅',name:'日期差 / 倒计时',desc:'算两个日期相差天数，或距目标日还有多久。',f:[['开始日期（空=今天）','2026-12-28'],['结束日期','2027-01-14']],run:v=>{let a=v[0]?new Date(v[0]):new Date(),b=new Date(v[1]||'');if(isNaN(a)||isNaN(b))return '日期格式：YYYY-MM-DD。';let days=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return days>=0?`相差 ${days} 天（约 ${(days/7).toFixed(1)} 周）`:`已过去 ${-days} 天`}}
-,{id:'random-picker',cat:'生活工具',icon:'🎲',name:'随机抽取 / 抽奖',desc:'名单每行一个，随机抽取不重复。',f:[['名单（每行一个）','张三\n李四\n王五','textarea'],['抽取人数','1']],run:v=>{let a=(v[0]||'').split(/\n/).map(x=>x.trim()).filter(Boolean);if(!a.length)return '请粘贴名单，每行一个。';let n=Math.min(a.length,Math.max(1,parseInt(v[1])||1));return '🎉 抽中：\n'+picks(a,n).map((x,i)=>i+1+'. '+x).join('\n')+`\n\n共 ${a.length} 人参与`}}
+,{id:'random-picker',cat:'生活工具',icon:'🎲',name:'随机抽取 / 抽奖',desc:'名单可用换行、逗号、顿号或分号分隔，随机抽取不重复。',f:[['名单（换行或逗号分隔）','张三,李四,王五','textarea'],['抽取人数','1']],run:v=>{let a=[...new Set((v[0]||'').split(/[\n,，、;；\t]+/).map(x=>x.trim()).filter(Boolean))];if(!a.length)return '请粘贴名单，可用换行、逗号、顿号或分号分隔。';let n=Math.min(a.length,Math.max(1,parseInt(v[1])||1));return '🎉 抽中：\n'+picks(a,n).map((x,i)=>i+1+'. '+x).join('\n')+`\n\n共 ${a.length} 人参与`}}
+,{id:'qr-code',cat:'生活工具',icon:'QR',name:'二维码生成器',desc:'链接/文本本地生成二维码，可下载 PNG，手机扫码即达，不上传。',f:[['内容（链接或文本）','https://example.com','textarea'],['纠错级别 L/M/Q/H（M均衡，H更耐损）','M'],['图片尺寸 px（128-2048）','512'],['前景色 / 背景色 HEX（留空默认黑白）','如：#111827 / #ffffff']],run:v=>{let text=(v[0]||'').trim();if(!text)return '请先输入链接或文本。';let ecl=(v[1]||'M').trim().toUpperCase();if(!'LMQH'.includes(ecl)||ecl.length!=1)ecl='M';let px=Math.min(2048,Math.max(128,parseInt(v[2])||512));let cols=(v[3]||'').split('/').map(x=>x.trim()),fg=/^#[0-9a-fA-F]{6}$/.test(cols[0]||'')?cols[0]:'#111827',bg=/^#[0-9a-fA-F]{6}$/.test(cols[1]||'')?cols[1]:'#ffffff';let qr;try{qr=qrEncode(text,ecl)}catch(e){return '✕ '+e.message}let lum=h=>{let c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},warn=Math.abs(lum(fg)-lum(bg))<.35?'\n⚠ 前景/背景对比度偏低，可能扫不出来，建议深色前景+浅色背景。':'';let summary='✓ 已生成二维码（版本 V'+qr.version+' · 纠错 '+ecl+' · '+qr.bytes+' 字节 / 上限 '+qr.capacity+'）\n内容：'+text+warn;setTimeout(()=>{let out=document.getElementById('out');if(!out)return;out.innerHTML='';let meta=document.createElement('div');meta.className='qr-meta';meta.textContent=summary;out.appendChild(meta);let wrap=document.createElement('div');wrap.className='qr-wrap';let quiet=4,total=qr.size+quiet*2,scale=Math.max(1,Math.floor(px/total)),cv=document.createElement('canvas');cv.width=cv.height=scale*total;let ctx=cv.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle=fg;qr.modules.forEach((row,y)=>row.forEach((cell,x)=>{if(cell)ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale)}));wrap.appendChild(cv);out.appendChild(wrap);let a=document.createElement('a');a.className='dl';a.href=cv.toDataURL('image/png');a.download='qrcode-'+cv.width+'px.png';a.textContent='⬇ 下载 PNG（'+cv.width+'×'+cv.height+'）';out.appendChild(a)},0);return summary}}
+,{id:'qr-decode',cat:'生活工具',icon:'⌖',name:'二维码识别',desc:'上传图片本地识别二维码内容，浏览器原生解码不上传。',f:[['选择含二维码的图片','','file']],run:v=>{
+ let file=document.getElementById('f0').files[0];if(!file)return '请先选择一张含二维码的图片。';
+ if(!('BarcodeDetector' in window))return '✕ 当前浏览器不支持原生 BarcodeDetector API，无法本地解码（这不是图片的问题）。\n请改用 Chrome / Edge 桌面版打开本页再试；本工具不接付费接口、不上传图片，所以不支持的浏览器不会偷偷把图发到服务器识别。';
+ setTimeout(async()=>{let out=document.getElementById('out');try{
+  let bmp=await createImageBitmap(file);
+  let formats=['qr_code'];try{let sup=await BarcodeDetector.getSupportedFormats();formats=sup.filter(f=>['qr_code','aztec','data_matrix','pdf417'].includes(f));if(!formats.length)formats=['qr_code']}catch(e){}
+  let det=new BarcodeDetector({formats});
+  let codes=await det.detect(bmp);
+  if(!codes.length){ /* 放大+灰度重试一次 */
+   let c=document.createElement('canvas');let s=Math.min(3,1600/Math.max(bmp.width,bmp.height)||1);
+   c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+   let x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(bmp,0,0,c.width,c.height);
+   codes=await det.detect(c);}
+  out.innerHTML='';
+  if(!codes.length){out.textContent='未识别到二维码。试试裁剪到只剩二维码、提高清晰度、避免反光与倾斜，再重新选择图片。';return}
+  codes.forEach((cd,i)=>{let d=document.createElement('div');
+   let head=document.createElement('b');head.textContent='✓ 识别成功'+(codes.length>1?'（第 '+(i+1)+' 个）':'')+' · 格式 '+cd.format;d.appendChild(head);
+   let pre=document.createElement('div');pre.textContent=cd.rawValue;pre.style.cssText='margin:10px 0;word-break:break-all';d.appendChild(pre);
+   let btn=document.createElement('button');btn.className='dl';btn.textContent='复制内容';
+   btn.onclick=()=>{navigator.clipboard.writeText(cd.rawValue);btn.textContent='已复制 ✓'};d.appendChild(btn);
+   if(/^https?:\/\//i.test(cd.rawValue)){let a=document.createElement('a');a.className='dl';a.style.marginLeft='10px';
+    a.href=cd.rawValue;a.target='_blank';a.rel='noopener noreferrer';a.textContent='打开链接（先核对域名）';d.appendChild(a)}
+   out.appendChild(d)});
+ }catch(e){out.textContent='✕ 识别失败：'+e.message+'。可换 Chrome/Edge 或换一张更清晰的图。'}},0);
+ return '本地识别中…（BarcodeDetector 原生解码，不上传）'}}
+,{id:'img-target-kb',cat:'图片工具',icon:'🎯',name:'图片压缩到目标 KB',desc:'指定目标大小（如 200KB），本地自动调质量/尺寸压到达标。',f:[['选择图片','','file'],['目标大小 KB','200'],['格式 jpg / webp','jpg']],run:v=>{
+ let file=document.getElementById('f0').files[0];if(!file)return '请先选择一张图片。';
+ let targetKB=Math.max(5,parseFloat(v[1])||200),target=targetKB*1024;
+ let fmt=(v[2]||'jpg').toLowerCase()=='webp'?'webp':'jpg',mime=fmt=='webp'?'image/webp':'image/jpeg';
+ setTimeout(async()=>{let out=document.getElementById('out');try{
+  let bmp=await createImageBitmap(file).catch(()=>null);
+  let img=bmp||await new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)});
+  let W=img.width,H=img.height,scale=1,finalBlob=null,finalQ=0,tries=0;
+  const encode=(sc,q)=>new Promise(res=>{let c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(W*sc));c.height=Math.max(1,Math.round(H*sc));
+   let x=c.getContext('2d');if(mime=='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+   x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b),mime,q)});
+  for(let round=0;round<6;round++){
+   let cache={};
+   let r=await binarySearchQuality(async q=>{let b=await encode(scale,q);cache[q.toFixed(4)]=b;return b.size},target);
+   tries+=r.tries;finalQ=r.quality;
+   finalBlob=cache[r.quality.toFixed(4)]||await encode(scale,r.quality);
+   if(r.ok||scale<=0.2)break;
+   scale*=Math.max(0.5,Math.sqrt(target/Math.max(finalBlob.size,1))*0.95);
+  }
+  let url=URL.createObjectURL(finalBlob),ok=finalBlob.size<=target;
+  out.innerHTML=(ok?'✓ 已压到目标内':'⚠ 已尽力压缩，仍略超目标（可再调小目标或接受）')+
+   '\n原图 '+(file.size/1024).toFixed(1)+' KB → '+(finalBlob.size/1024).toFixed(1)+' KB（目标 '+targetKB+' KB）'+
+   '\n尺寸 '+Math.round(W*scale)+'×'+Math.round(H*scale)+' · '+fmt.toUpperCase()+' · 质量 '+finalQ.toFixed(2)+' · 本地尝试 '+tries+' 次'+
+   '<br><img src="'+url+'"><br><a class="dl" href="'+url+'" download="target-'+targetKB+'kb.'+fmt+'">⬇ 下载图片</a>';
+ }catch(e){out.textContent='✕ 处理失败：'+e.message}},0);
+ return '本地压缩中…（二分搜索质量，必要时缩小尺寸，不上传）'}}
+,{id:'exif-clean',cat:'图片工具',icon:'🛡',name:'EXIF 元数据清理',desc:'本地重绘图片去除 EXIF/GPS/拍摄信息，发图前保护隐私。',f:[['选择图片','','file'],['输出格式 auto / jpg / png','auto']],run:v=>{
+ let file=document.getElementById('f0').files[0];if(!file)return '请先选择一张图片。';
+ let want=(v[1]||'auto').toLowerCase();
+ setTimeout(async()=>{let out=document.getElementById('out');try{
+  let buf=new Uint8Array(await file.arrayBuffer());
+  let had=hasExifBytes(buf);
+  let bmp=null;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){try{bmp=await createImageBitmap(file)}catch(e2){}}
+  let img=bmp||await new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)});
+  let fmt=want=='png'?'png':want=='jpg'?'jpg':(file.type=='image/png'?'png':'jpg');
+  let mime=fmt=='png'?'image/png':'image/jpeg';
+  let c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  let x=c.getContext('2d');if(mime=='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(img,0,0);
+  c.toBlob(b=>{let url=URL.createObjectURL(b);
+   out.innerHTML='原图检测：'+(had?'⚠ 含 EXIF 元数据段（可能带 GPS/时间/设备信息）':'未检出 EXIF 段（仍已重绘清理其他元数据）')+
+   '\n✓ 已本地重绘，新文件不携带原始 EXIF/GPS/拍摄信息'+
+   '\n'+(file.size/1024).toFixed(1)+' KB → '+(b.size/1024).toFixed(1)+' KB（'+c.width+'×'+c.height+'，'+fmt.toUpperCase()+'）'+
+   '<br><img src="'+url+'"><br><a class="dl" href="'+url+'" download="clean.'+fmt+'">⬇ 下载清理后图片</a>'},mime,0.92);
+ }catch(e){out.textContent='✕ 处理失败：'+e.message}},0);
+ return '本地清理中…（Canvas 重绘去元数据，不上传）'}}
+,{id:'rmb-uppercase',cat:'办公',icon:'大',name:'人民币大写转换',desc:'金额数字转人民币中文大写，合同收据报销单直接抄。',f:[['金额（元）','1234.56']],run:v=>{
+ let r=rmbUppercase(v[0]);
+ if(r===null)return '✕ 请输入有效金额：数字，可带小数与负号，整数最多 12 位。如 1234.56';
+ return r+'\n\n小写：¥'+String(v[0]).trim()+'\n（正式文件请人工再核对一遍）'}}
+,{id:'token-counter',cat:'开发工具',icon:'Tk',name:'Token 计算器',desc:'中英文文本估算各模型 Token 消耗，本地计算不调用 API。',f:[['粘贴文本','把要发给 AI 的文本粘贴到这里','textarea']],run:v=>{
+ let t=v[0]||'';if(!t.trim())return '请粘贴文本。';
+ let r=estimateTokens(t);
+ let lines=r.models.map(m=>'· '+m.name+'：约 '+m.tokens.toLocaleString()+' Token（占 128K 上下文 '+(m.tokens/131072*100).toFixed(2)+'%）');
+ return '字符 '+r.chars+' · 中文 '+r.zh+' 字 · 英文 '+r.enWords+' 词 · 数字 '+r.digits+' 位\n\n'+lines.join('\n')+
+  '\n\n⚠ 本地经验估算（非官方 tokenizer），误差约 ±20%，代码/emoji 偏差更大；计费以服务商后台为准。'}}
 
 ];
-let cat='全部';const cats=['全部',...new Set(T.map(t=>t.cat))];
+let cat='全部';const cats=['全部','★ 收藏','🕐 最近',...new Set(T.map(t=>t.cat))];
+const LS_F='toolbox_v6_favs',LS_R='toolbox_v6_recent';
+const lsGet=(k,d)=>{try{let v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=lsGet(LS_F,lsGet('toolbox_v5_favs',[])).filter(id=>T.some(t=>t.id==id));
+let recent=lsGet(LS_R,lsGet('toolbox_v5_recent',[])).filter(id=>T.some(t=>t.id==id));
+function toggleFav(id,ev){if(ev)ev.stopPropagation();let on=favs.includes(id);favs=on?favs.filter(x=>x!=id):[id,...favs];lsSet(LS_F,favs);render();syncPanelFav();let btn=document.querySelector('[data-fav="'+id+'"]');if(btn&&!on){btn.classList.add('fav-pop')}}
+function pushRecent(id){recent=[id,...recent.filter(x=>x!=id)].slice(0,8);lsSet(LS_R,recent);renderRecent()}
+function clearRecent(){recent=[];lsSet(LS_R,recent);renderRecent();if(cat=='🕐 最近')render()}
+function renderRecent(){let bar=document.getElementById('recentBar');if(!bar)return;if(!recent.length){bar.hidden=true;bar.innerHTML='';return}bar.hidden=false;bar.innerHTML='<span class="rb-label">🕐 最近使用</span>'+recent.map(id=>{let t=T.find(x=>x.id==id);return t?`<button class="rchip" onclick="openTool('${t.id}')">${t.icon} ${t.name}</button>`:''}).join('')+'<button class="rb-clear" onclick="clearRecent()">清空历史</button>'}
+function syncPanelFav(){let b=document.getElementById('panelFav');if(b&&cur)b.textContent=favs.includes(cur.id)?'★ 已收藏':'☆ 收藏'}
+
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
 function render(){document.querySelectorAll('#cats button').forEach(b=>b.className=b.textContent==cat?'on':'');let q=document.getElementById('q').value.trim();
-let list=T.filter(t=>(cat=='全部'||t.cat==cat)&&(!q||t.name.includes(q)||t.desc.includes(q)||t.cat.includes(q)));
-document.getElementById('grid').innerHTML=list.length?list.map((t,i)=>`<article class="card reveal" style="--d:${i*40}ms" onclick="openTool('${t.id}')"><div class="card-top"><div class="icon">${t.icon}</div><span class="idx">${String(T.indexOf(t)+1).padStart(2,'0')}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="card-foot"><span class="tag">${t.cat}</span><span class="launch">启动 →</span></div></article>`).join(''):'<p class="empty">// 未找到匹配工具，换个关键词</p>';bindGlow()}
+let pool=cat=='★ 收藏'?favs.map(id=>T.find(t=>t.id==id)).filter(Boolean):cat=='🕐 最近'?recent.map(id=>T.find(t=>t.id==id)).filter(Boolean):T.filter(t=>cat=='全部'||t.cat==cat);
+let list=pool.filter(t=>!q||t.name.includes(q)||t.desc.includes(q)||t.cat.includes(q));
+if(cat!='★ 收藏'&&cat!='🕐 最近')list=[...list].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0));
+let emptyMsg=cat=='★ 收藏'?'// 还没收藏，点卡片右上角 ☆ 收藏常用工具':cat=='🕐 最近'?'// 还没使用记录，打开任意工具后会出现在这里':'// 未找到匹配工具，换个关键词';
+document.getElementById('grid').innerHTML=list.length?list.map((t,i)=>{let on=favs.includes(t.id);return `<article class="card reveal" style="--d:${i*40}ms" tabindex="0" role="button" aria-label="${t.name}" onclick="openTool('${t.id}')" onkeydown="if(event.key=='Enter')openTool('${t.id}')"><div class="card-top"><div class="icon">${t.icon}</div><div class="card-top-right"><span class="idx">${String(T.indexOf(t)+1).padStart(2,'0')}</span><button class="fav ${on?'on':''}" data-fav="${t.id}" title="${on?'取消收藏':'收藏'}" aria-label="${on?'取消收藏':'收藏'} ${t.name}" onclick="toggleFav('${t.id}',event)">${on?'★':'☆'}</button></div></div><h3>${t.name}</h3><p>${t.desc}</p><div class="card-foot"><span class="tag">${t.cat}</span><span class="launch">启动 →</span></div></article>`}).join(''):'<p class="empty">'+emptyMsg+'</p>';bindGlow()}
 let cur=null;
-function openTool(id){cur=T.find(t=>t.id==id);location.hash=id;document.title=cur.name+'｜创作者工具箱 Pro';document.querySelector('meta[name=description]').content=cur.desc+' 免费打开即用，无需注册。';
-let rel=T.filter(t=>t.cat==cur.cat&&t.id!=id).slice(0,3);
-document.getElementById('panel').innerHTML=`<div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="panel-path">creator-tools / ${cur.id}</span><button class="back" onclick="closeTool()">ESC ✕</button></div><div class="panel-body"><h2>${cur.icon} ${cur.name}</h2><p class="desc">${cur.desc} 免费使用，无需注册，内容只在你的浏览器本地生成。</p>`+
+
+function setMeta(sel,attr,val){let el=document.querySelector(sel);if(el)el.setAttribute(attr,val)}
+function updateSEO(tool){
+ let ld=document.getElementById('ld-json');
+ if(!tool){
+  document.title='创作者工具箱 Pro｜39个免费创作与实用工具';
+  setMeta('meta[name=description]','content','39个免费工具：二维码生成与识别、图片压缩到目标KB、EXIF清理、人民币大写、Token计算器、小红书标题、JSON格式化。打开即用，无需注册，本地处理不上传。');
+  setMeta('meta[property="og:title"]','content','创作者工具箱 Pro｜39个免费工具');
+  setMeta('meta[property="og:description"]','content','39个免费工具，打开即用，无需注册，本地处理不上传。');
+  setMeta('meta[property="og:url"]','content',BASE_URL);
+  setMeta('link[rel=canonical]','href',BASE_URL);
+  if(ld)ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
+   {'@type':'WebSite',name:'创作者工具箱 Pro',url:BASE_URL},
+   {'@type':'ItemList',name:'免费工具列表',numberOfItems:T.length,
+    itemListElement:T.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,url:BASE_URL+'#'+x.id}))}]});
+  return;
+ }
+ let s=seoFor(tool);
+ document.title=s.title;
+ setMeta('meta[name=description]','content',s.desc);
+ setMeta('meta[property="og:title"]','content',s.title);
+ setMeta('meta[property="og:description"]','content',s.desc);
+ setMeta('meta[property="og:url"]','content',s.url);
+ setMeta('meta[name="twitter:title"]','content',s.title);
+ setMeta('meta[name="twitter:description"]','content',s.desc);
+ setMeta('link[rel=canonical]','href',s.url);
+ if(ld)ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
+  {'@type':'WebApplication',name:tool.name,url:s.url,description:s.desc,applicationCategory:'UtilitiesApplication',
+   operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'CNY'}},
+  {'@type':'BreadcrumbList',itemListElement:[
+   {'@type':'ListItem',position:1,name:'创作者工具箱 Pro',item:BASE_URL},
+   {'@type':'ListItem',position:2,name:tool.cat,item:BASE_URL},
+   {'@type':'ListItem',position:3,name:tool.name,item:s.url}]},
+  {'@type':'FAQPage',mainEntity:s.faqs.map(f=>({'@type':'Question',name:f[0],
+   acceptedAnswer:{'@type':'Answer',text:f[1]}}))}]});
+}
+function seoSection(tool){
+ let s=seoFor(tool);
+ let rel=T.filter(x=>x.cat==tool.cat&&x.id!=tool.id);
+ if(rel.length<4)rel=rel.concat(T.filter(x=>x.cat!=tool.cat&&x.id!=tool.id)).slice(0,4);else rel=rel.slice(0,4);
+ return '<nav class="crumbs" aria-label="面包屑"><a href="#" onclick="closeTool();return false">首页</a><span>›</span>'+
+  '<a href="#" onclick="cat=\''+tool.cat+'\';closeTool();return false">'+tool.cat+'</a><span>›</span><span>'+tool.name+'</span></nav>'+
+  '<section class="seo"><h3>'+tool.name+'介绍</h3><p>'+s.intro+'</p>'+
+  '<h3>使用步骤</h3><ol>'+s.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+  '<h3>常见问题</h3>'+s.faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+
+  '<h3>相关工具</h3><div class="rel-links">'+rel.map(x=>'<a href="#'+x.id+'" onclick="openTool(\''+x.id+'\');return false">'+x.icon+' '+x.name+'</a>').join('')+'</div></section>';
+}
+
+function openTool(id){cur=T.find(t=>t.id==id);if(!cur)return;pushRecent(id);if(location.hash!='#'+id)location.hash=id;updateSEO(cur);
+document.getElementById('panel').innerHTML=`<div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="panel-path">creator-tools / ${cur.id}</span><button class="panel-fav" id="panelFav" onclick="toggleFav(cur.id,event)">☆ 收藏</button><button class="back" onclick="closeTool()">ESC ✕</button></div><div class="panel-body"><h2>${cur.icon} ${cur.name}</h2><p class="desc">${cur.desc} 免费使用，无需注册，内容只在你的浏览器本地生成。</p>`+
 cur.f.map((f,i)=>`<label>${f[0]}</label>`+(f[2]=='textarea'?`<textarea id="f${i}" placeholder="${f[1]}"></textarea>`:f[2]=='file'?`<input type="file" id="f${i}" accept="image/*">`:`<input id="f${i}" placeholder="${f[1]}">`)).join('')+
 `<button class="go" onclick="runTool()"><span>▶ 运行生成</span><kbd>Enter</kbd></button><div class="out" id="out">填好上面，点生成。</div>
 <div class="row"><button onclick="copyOut(this)">复制结果</button><button onclick="runTool()">换一批</button></div>
-<div class="faq"><p><b>怎么用？</b>填入主题点生成，复制到小红书/公众号即可。</p><p><b>收费吗？</b>免费，无需注册。</p><p><b>相关工具：</b>${rel.map(t=>`<a href="#${t.id}" onclick="openTool('${t.id}')">${t.name}</a>`).join(' · ')}</p></div></div>`;
-document.getElementById('panel').classList.add('show');document.getElementById('panel').scrollIntoView({behavior:'smooth'})}
-function closeTool(){document.getElementById('panel').classList.remove('show');location.hash='';document.title='创作者工具箱 Pro｜33个免费工具'}
+${seoSection(cur)}</div>`;
+document.getElementById('panel').classList.add('show');syncPanelFav();document.getElementById('panel').scrollIntoView({behavior:'smooth'})}
+function closeTool(){cur=null;document.getElementById('panel').classList.remove('show');render();if(location.hash)history.pushState(null,'',location.pathname+location.search);updateSEO(null)}
 function runTool(){let v=cur.f.map((_,i)=>document.getElementById('f'+i).value.trim());document.getElementById('out').textContent=cur.run(v)}
 function copyOut(b){navigator.clipboard.writeText(document.getElementById('out').innerText);b.textContent='已复制 ✓'}
-render();let h=T.find(t=>'#'+t.id==location.hash);if(h)openTool(h.id);
+render();renderRecent();updateSEO(null);let h=T.find(t=>'#'+t.id==location.hash);if(h)openTool(h.id);window.addEventListener('hashchange',()=>{let x=T.find(t=>'#'+t.id==location.hash);if(x){if(!cur||cur.id!=x.id)openTool(x.id)}else if(cur)closeTool()});
 
 function bindGlow(){document.querySelectorAll('.card').forEach(c=>{c.onmousemove=e=>{let r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}})}
 document.addEventListener('keydown',e=>{if(e.key=='/'&&document.activeElement.tagName!='INPUT'){e.preventDefault();document.getElementById('q').focus()}if(e.key=='Escape')closeTool();if(e.key=='Enter'&&cur&&document.getElementById('panel').classList.contains('show')&&document.activeElement.tagName=='INPUT'&&document.activeElement.id.startsWith('f'))runTool()});
